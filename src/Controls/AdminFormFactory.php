@@ -25,6 +25,13 @@ use StORM\Repository;
 
 class AdminFormFactory
 {
+	/**
+	 * Key of the "shared for all shops" option in the shop select. It must not be an empty string: the select is
+	 * required and the client-side `:filled` rule (netteForms) treats '' as empty, so picking the option was rejected
+	 * with "Toto pole je povinné." before the form was even submitted. The filter maps it back to null (fk_shop NULL).
+	 */
+	public const SHARED_SHOP_KEY = '__shared__';
+
 	private bool $prettyPages;
 
 	/**
@@ -264,9 +271,9 @@ class AdminFormFactory
 
 		$container ??= $adminForm;
 
-		$shopControl = $container->addSelect2('shop', 'Obchod', ['' => 'Společné pro všechny obchody'] + $shopsAvailable)
+		$shopControl = $container->addSelect2('shop', 'Obchod', [self::SHARED_SHOP_KEY => 'Společné pro všechny obchody'] + $shopsAvailable)
 			->setRequired()
-			->addFilter(fn(string $value): string|null => $value === '' ? null : $value)
+			->addFilter(fn(string $value): string|null => $value === self::SHARED_SHOP_KEY ? null : $value)
 			->setPrompt('- Vyberte -');
 
 		$adminForm->onRender[] = function (AdminForm $form) use ($shopControl): void {
@@ -277,7 +284,7 @@ class AdminFormFactory
 				return;
 			}
 
-			$shopControl->setValue('');
+			$shopControl->setValue(self::SHARED_SHOP_KEY);
 		};
 	}
 

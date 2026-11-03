@@ -4,6 +4,14 @@
 All notable changes to this project will be documented in this file.
 <!--- END HEADER -->
 
+## [2.1.71](https://github.com/liquiddesign/admin/compare/v2.1.70...v2.1.71) (2026-11-03)
+
+### Bug Fixes
+
+* Shop select (`addShopsContainerToAdminForm`): the "Společné pro všechny obchody" option uses the key `AdminFormFactory::SHARED_SHOP_KEY` (`__shared__`) instead of `''`. The select is required and the client-side `:filled` rule treats `''` as empty, so choosing the option (new administrator, customer, merchant) or saving an edit form with a shared shop was blocked by "Toto pole je povinné." without any highlighted field (select2 hides the native select). The filter still maps the option to `null`
+
+---
+
 ## [2.1.70](https://github.com/liquiddesign/admin/compare/v2.1.69...v2.1.70) (2026-10-30)
 
 ### Compatibility
