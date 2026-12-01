@@ -502,12 +502,20 @@ class AdminForm extends \Forms\Form
 		self::removeMutationsFromValues($this, $values, $inactiveMutations);
 	}
 
-	public static function validateUrl(\Nette\Forms\Controls\TextInput $input, array $args): bool
+	/**
+	 * Validator for addRule() — nette/forms 3.2 types it as callable(Control, mixed): bool, so the parameters stay that wide.
+	 * @param array{0: \Pages\DB\IPageRepository, 1: string|null, 2: string|null, 3: \Base\DB\Shop|null} $args
+	 */
+	public static function validateUrl(\Nette\Forms\Control $input, mixed $args): bool
 	{
+		if (!\is_array($args)) {
+			throw new \InvalidArgumentException('validateUrl expects [repository, mutation, page uuid, shop] as the rule argument.');
+		}
+		
 		/** @var \Pages\DB\IPageRepository $repository */
 		[$repository, $mutation, $uuid, $selectedShop] = $args;
 
-		$selectedShop ??= self::resolveShopFromForm($input);
+		$selectedShop ??= $input instanceof BaseControl ? self::resolveShopFromForm($input) : null;
 
 		return (bool ) $repository->isUrlAvailable((string) $input->getValue(), $mutation, $uuid, $selectedShop);
 	}
@@ -677,7 +685,7 @@ class AdminForm extends \Forms\Form
 	 * Shop kontejneru není znám (formulář nemá per-shop kontejnery) — vezmi obchod vybraný ve formuláři,
 	 * ať se URL kontroluje jen v rámci obchodu, do kterého stránka poputuje.
 	 */
-	private static function resolveShopFromForm(\Nette\Forms\Controls\TextInput $input): Shop|null
+	private static function resolveShopFromForm(BaseControl $input): Shop|null
 	{
 		$form = $input->getForm(false);
 

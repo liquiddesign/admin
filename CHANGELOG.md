@@ -9,6 +9,11 @@ All notable changes to this project will be documented in this file.
 ### Bug Fixes
 
 * New role form (`RolePresenter::createComponentForm`): the menu item checkbox name is the transliterated label with every character outside `[a-zA-Z0-9_]` replaced by `_` (`RolePresenter::menuItemComponentName()`), unique within the form. Previously only spaces were replaced, so a top-level menu label with parentheses, slash or dash ("Sklad (WMS)") threw "Component name must be non-empty alphanumeric string" and the page did not open. Names of labels made of letters, digits and spaces are unchanged
+* Form validators `FormValidators::checkOldPassword()`, `FormValidators::checkUniqueCode()` and `AdminForm::validateUrl()` take `(Nette\Forms\Control, mixed)` — the signature nette/forms 3.2 expects from an `addRule()` validator — and check the rule argument inside. Behaviour is unchanged; PHPStan with nette/forms 3.2 (CI on PHP 8.2) no longer fails on the three `addRule()` calls
+
+### CI
+
+* Slack notification of a failed build: the payload is JSON built with `toJSON()`, so a commit message with quotes or several lines no longer breaks it
 
 ---
 

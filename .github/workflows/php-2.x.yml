@@ -56,6 +56,7 @@ jobs:
         with:
           webhook: ${{ secrets.SLACK_WEBHOOK }}
           webhook-type: incoming-webhook
+          # toJSON escapes quotes and newlines of the commit message — interpolated raw, the Slack action failed to parse the payload
           payload: |
-            text: "Build failed: ${{ github.repository }} — ${{ github.event.head_commit.message }} (${{ github.actor }})"
+            { "text": ${{ toJSON(format('Build failed: {0} — {1} ({2})', github.repository, github.event.head_commit.message || github.event.pull_request.title, github.actor)) }} }
         if: failure()
