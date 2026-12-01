@@ -4,7 +4,9 @@
 All notable changes to this project will be documented in this file.
 <!--- END HEADER -->
 
-## [2.1.72](https://github.com/liquiddesign/admin/compare/v2.1.71...v2.1.72) (2026-12-01)
+## [2.1.73](https://github.com/liquiddesign/admin/compare/v2.1.71...v2.1.73) (2026-12-01)
+
+2.1.72 was not published (its tag stayed on an earlier commit in the release mirror); 2.1.73 contains all its changes.
 
 ### Bug Fixes
 
