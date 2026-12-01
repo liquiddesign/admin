@@ -87,7 +87,7 @@ class RolePresenter extends BackendPresenter
 			
 			/** @var \Admin\Controls\MenuItem $menuItem */
 			foreach ($menu->getItems() as $menuItem) {
-				$convertedLabel = \str_replace(' ', '_', Strings::toAscii($menuItem->label));
+				$convertedLabel = self::menuItemComponentName($menuItem->label, \array_map(\strval(...), \array_keys($realMenuItems)));
 				$realItemName = isset($menuItem->itemName) && \array_key_exists($this->lang, $menuItem->itemName);
 				$menuItemsContainer->addCheckbox($convertedLabel, $realItemName ? $menuItem->itemName[$this->lang] : $menuItem->label);
 				$realMenuItems[$convertedLabel] = $menuItem;
@@ -293,6 +293,27 @@ class RolePresenter extends BackendPresenter
 			$this->createBackButton('default'),
 		];
 		$this->template->displayControls = [$this->getComponent('permissionGrid')];
+	}
+	
+	/**
+	 * Name of the menu item checkbox in the new role form. Nette accepts only [a-zA-Z0-9_] as a component name, so the
+	 * label is transliterated and every other character (space, parentheses, slash, dash, ...) becomes '_' — a top-level
+	 * menu label like "Sklad (WMS)" used to throw "Component name must be non-empty alphanumeric string". The name is
+	 * only a form key (permissions are stored per link), so a numeric suffix keeps it unique when two labels collide.
+	 * @param list<string> $taken names already used in the container
+	 */
+	public static function menuItemComponentName(string $label, array $taken): string
+	{
+		$name = Strings::replace(Strings::toAscii($label), '~[^a-zA-Z0-9_]~', '_');
+		$name = $name === '' ? 'item' : $name;
+		$unique = $name;
+		$suffix = 2;
+		
+		while (Arrays::contains($taken, $unique)) {
+			$unique = $name . '_' . $suffix++;
+		}
+		
+		return $unique;
 	}
 	
 	private function createCollectionFromMenu(Menu $menu, Role $role, array &$resources): ICollection

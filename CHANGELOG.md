@@ -4,6 +4,14 @@
 All notable changes to this project will be documented in this file.
 <!--- END HEADER -->
 
+## [2.1.72](https://github.com/liquiddesign/admin/compare/v2.1.71...v2.1.72) (2026-12-01)
+
+### Bug Fixes
+
+* New role form (`RolePresenter::createComponentForm`): the menu item checkbox name is the transliterated label with every character outside `[a-zA-Z0-9_]` replaced by `_` (`RolePresenter::menuItemComponentName()`), unique within the form. Previously only spaces were replaced, so a top-level menu label with parentheses, slash or dash ("Sklad (WMS)") threw "Component name must be non-empty alphanumeric string" and the page did not open. Names of labels made of letters, digits and spaces are unchanged
+
+---
+
 ## [2.1.71](https://github.com/liquiddesign/admin/compare/v2.1.70...v2.1.71) (2026-11-03)
 
 ### Bug Fixes
