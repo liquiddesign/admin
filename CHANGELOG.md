@@ -4,6 +4,14 @@
 All notable changes to this project will be documented in this file.
 <!--- END HEADER -->
 
+## [2.1.74](https://github.com/liquiddesign/admin/compare/v2.1.73...v2.1.74) (2026-12-07)
+
+### Bug Fixes
+
+* `AdminGrid::addFilterButtons()`: the `$resetLink` PHPDoc describes the documented form `[link, arguments]` (`array{0: string, 1?: array<int|string, mixed>}`) next to the plain `array<string>`. The previous `array<string, array<string>>` branch matched no real call, so PHPStan 2.4 reported `['default', ['tab' => …]]` as `argument.type`. Runtime behaviour is unchanged
+
+---
+
 ## [2.1.73](https://github.com/liquiddesign/admin/compare/v2.1.71...v2.1.73) (2026-12-01)
 
 2.1.72 was not published (its tag stayed on an earlier commit in the release mirror); 2.1.73 contains all its changes.

@@ -739,7 +739,7 @@ class AdminGrid extends \Grid\Datagrid
 	}
 
 	/**
-	 * @param array<string>|array<string, array<string>> $resetLink First item is link as string. Second argument to link.
+	 * @param array{0: string, 1?: array<int|string, mixed>}|array<string> $resetLink First item is link as string. Second argument to link.
 	 */
 	public function addFilterButtons(array $resetLink = ['default']): void
 	{
